@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admissions 2026 | SRMIST</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --gold-dark: #8B6914;
+      --navy: #0B1A2E;
+      --navy-mid: #132340;
+      --navy-light: #1E3A5F;
+      --cream: #F5F0E8;
+      --cream-dark: #EBE4D4;
+      --text-dark: #0D1B2A;
+      --text-muted: #5A6A7A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      font-size: 18px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(11,26,46,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2); padding: 0 2rem;
+      animation: slideDown 0.8s ease forwards;
+    }
+    @keyframes slideDown { from{transform:translateY(-100%);opacity:0;} to{transform:translateY(0);opacity:1;} }
+    .nav-container { max-width: 1300px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 80px; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; text-decoration: none; color: #fff; letter-spacing: 2px; }
+    .logo span { color: var(--gold); }
+    .nav-links { list-style: none; display: flex; gap: 0.2rem; }
+    .nav-links a { text-decoration: none; color: rgba(255,255,255,0.75); font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s; }
+    .nav-links a:hover, .nav-links .active a { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 92vh; min-height: 600px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('SRM-Kattankulathur.jpeg');
+      background-size: cover; background-position: center top;
+      transform-origin: center;
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { from{transform:scale(1);} to{transform:scale(1.06);} }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(11,26,46,0.97) 0%,
+        rgba(11,26,46,0.55) 45%,
+        rgba(11,26,46,0.15) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5rem 5rem;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.5rem 1.5rem; border-radius: 30px; margin-bottom: 2rem;
+      animation: fadeInUp 0.8s 0.2s both;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 600; line-height: 1.05;
+      color: #fff; margin-bottom: 1.2rem;
+      animation: fadeInUp 0.8s 0.4s both;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: 1.25rem; color: rgba(255,255,255,0.65);
+      max-width: 560px; line-height: 1.8;
+      animation: fadeInUp 0.8s 0.6s both;
+    }
+
+    /* ── SECTION COMMON ── */
+    .section { padding: 100px 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem; }
+    .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 600; line-height: 1.2; color: var(--navy); }
+    .section-header h2 span { color: var(--gold-dark); font-style: italic; }
+    .section-header p { margin-top: 1rem; color: var(--text-muted); font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .divider { width: 80px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin: 1.5rem auto 0; border-radius: 2px; }
+
+    /* ── FEE TABLE ── */
+    .fee-section { background: var(--cream); }
+    .table-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; padding: 1.2rem 2rem;
+      border-bottom: 1px solid rgba(13,27,42,0.1);
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: #fff; border: 1px solid rgba(13,27,42,0.15);
+      border-radius: 8px; padding: 0.5rem 1rem; transition: border-color 0.3s;
+    }
+    .search-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+    .search-box input { background: none; border: none; outline: none; color: var(--text-dark); font-family: 'DM Sans', sans-serif; font-size: 1.05rem; width: 240px; }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box svg { flex-shrink: 0; opacity: 0.45; }
+    .row-count { font-family: 'DM Sans', sans-serif; font-size: 1rem; letter-spacing: 1px; color: var(--text-muted); }
+    .row-count span { color: var(--gold-dark); font-weight: 600; }
+    .fee-table-wrapper {
+      background: #fff; border: 0.5px solid rgba(13,27,42,0.12);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(13,27,42,0.06);
+      animation: tableReveal 0.8s ease forwards;
+    }
+    @keyframes tableReveal { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+    .fee-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .fee-table thead tr { background: linear-gradient(90deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05)); border-bottom: 1px solid rgba(13,27,42,0.1); }
+    .fee-table th { padding: 1.3rem 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); text-align: left; cursor: pointer; user-select: none; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .fee-table th:last-child { cursor: default; }
+    .fee-table th:hover:not(:last-child) { color: var(--navy); background: rgba(201,168,76,0.07); }
+    .fee-table th .sort-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .sort-arrows { display: inline-flex; flex-direction: column; gap: 1px; opacity: 0.35; transition: opacity 0.2s; }
+    .sort-arrows .arr { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+    .arr-up { border-bottom: 5px solid currentColor; }
+    .arr-dn { border-top: 5px solid currentColor; }
+    .fee-table th.sort-asc .sort-arrows, .fee-table th.sort-desc .sort-arrows { opacity: 1; }
+    .fee-table tbody tr:nth-child(odd) { background: rgba(201,168,76,0.025); }
+    .fee-table tbody tr:nth-child(even) { background: #fff; }
+    .fee-table tbody tr { border-bottom: 1px solid rgba(13,27,42,0.06); transition: background 0.25s, transform 0.2s; cursor: default; }
+    .fee-table tbody tr:hover { background: rgba(201,168,76,0.07) !important; transform: translateX(4px); }
+    .fee-table tbody tr:last-child { border-bottom: none; }
+    .fee-table td { padding: 1.3rem 1.5rem; font-size: 1.05rem; font-weight: 500; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fee-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem !important; font-weight: 600 !important; color: var(--gold-dark) !important; }
+    .seats-badge { display: inline-flex; align-items: center; gap: 5px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; }
+    .seats-hi { color: #3B6D11; }
+    .seats-mid { color: var(--gold-dark); }
+    .seats-lo { color: #C0392B; }
+    .seats-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-hi { background: #4ade80; }
+    .dot-mid { background: var(--gold); }
+    .dot-lo { background: #f87171; }
+    .fee-badge { display: inline-block; margin-left: 0.6rem; padding: 0.22rem 0.7rem; border-radius: 20px; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; font-family: 'DM Sans', sans-serif; vertical-align: middle; }
+    .badge-popular { background: rgba(201,168,76,0.15); color: var(--gold-dark); border: 1px solid rgba(201,168,76,0.3); }
+    .badge-new { background: rgba(11,26,46,0.08); color: var(--navy-mid); border: 1px solid rgba(11,26,46,0.2); }
+    .row-apply-btn { background: transparent; border: 1px solid rgba(201,168,76,0.35); color: var(--gold-dark); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.42rem 1rem; border-radius: 20px; cursor: pointer; transition: all 0.25s; }
+    .row-apply-btn:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); box-shadow: 0 4px 12px rgba(201,168,76,0.2); }
+    .no-results-row td { text-align: center; padding: 3rem !important; color: var(--text-muted); font-size: 1.1rem; }
+
+    /* ── PROCESS STEPS ── */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .step-card {
+      position: relative; padding: 2rem 1.5rem;
+      background: #fff; border: 0.5px solid rgba(13,27,42,0.12);
+      border-radius: 16px; text-align: center;
+      transition: all 0.4s; overflow: hidden;
+      opacity: 0; transform: translateY(30px);
+    }
+    .step-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s, border-color 0.4s; }
+    .step-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.5s; }
+    .step-card:hover::before { transform: scaleX(1); }
+    .step-card:hover { border-color: rgba(201,168,76,0.4); box-shadow: 0 8px 32px rgba(201,168,76,0.12); }
+    .step-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: rgba(201,168,76,0.15); position: absolute; top: 1rem; right: 1.2rem; line-height: 1; }
+    .step-icon { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+    .step-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--navy); margin-bottom: 0.7rem; }
+    .step-card p { font-size: 1rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── FAQ ── */
+    .faq-wrapper { max-width: 820px; margin: 0 auto; }
+    .faq-item { background: #fff; border: 0.5px solid rgba(13,27,42,0.1); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; opacity: 0; transform: translateX(-20px); }
+    .faq-item.visible { opacity: 1; transform: translateX(0); transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s; }
+    .faq-item.open { border-color: rgba(201,168,76,0.4); box-shadow: 0 4px 20px rgba(201,168,76,0.1); }
+    .faq-trigger { width: 100%; padding: 1.5rem 1.8rem; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--text-dark); font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 500; text-align: left; transition: color 0.3s; }
+    .faq-trigger:hover { color: var(--gold-dark); }
+    .faq-trigger .arrow { flex-shrink: 0; width: 30px; height: 30px; border: 1px solid rgba(201,168,76,0.35); border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; color: var(--gold-dark); transition: transform 0.3s, background 0.3s; }
+    .faq-item.open .faq-trigger .arrow { transform: rotate(180deg); background: rgba(201,168,76,0.15); }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+    .faq-content.open { max-height: 300px; }
+    .faq-content p { padding: 0 1.8rem 1.4rem; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; border-top: 1px solid rgba(13,27,42,0.06); padding-top: 1rem; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 80px 2rem; text-align: center; background: var(--navy); }
+    .cta-box { max-width: 700px; margin: 0 auto; padding: 3.5rem 3rem; }
+    .cta-box h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3vw,2.8rem); font-weight: 600; color: #fff; margin-bottom: 1rem; }
+    .cta-box p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; font-size: 1.15rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.8rem; padding: 1.1rem 2.5rem; background: var(--gold); color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border: none; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(201,168,76,0.4); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.8rem; padding: 1.1rem 2.5rem; margin-left: 1rem; background: transparent; color: var(--gold-light); font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid rgba(201,168,76,0.4); border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s; }
+    .btn-secondary:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-3px); }
+
+    /* ── MODAL ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(11,26,46,0.88); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1.5rem; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border: 0.5px solid rgba(13,27,42,0.12); border-radius: 24px; padding: 2.5rem 2rem; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; position: relative; animation: modalSlide 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes modalSlide { from{transform:translateY(40px) scale(0.96);opacity:0;} to{transform:translateY(0) scale(1);opacity:1;} }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+    .modal-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--navy); }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); color: var(--gold-dark); font-size: 1.1rem; display: grid; place-items: center; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .modal-close:hover { background: rgba(201,168,76,0.2); transform: rotate(90deg); }
+    .modal-progress { display: flex; border: 1px solid rgba(13,27,42,0.1); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+    .mp-step { flex: 1; padding: 0.65rem 0.5rem; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); border-right: 1px solid rgba(13,27,42,0.08); transition: all 0.3s; }
+    .mp-step:last-child { border-right: none; }
+    .mp-step.active { background: rgba(201,168,76,0.12); color: var(--gold-dark); font-weight: 600; }
+    .mp-step.done { color: rgba(201,168,76,0.6); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-field.span2 { grid-column: span 2; }
+    .form-field label { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+    .form-field label .req { color: #C0392B; }
+    .form-field input, .form-field select, .form-field textarea { background: var(--cream); border: 1px solid rgba(13,27,42,0.15); border-radius: 8px; color: var(--text-dark); font-family: 'DM Sans', sans-serif; font-size: 1.05rem; padding: 0.75rem 1rem; outline: none; width: 100%; transition: border-color 0.3s, box-shadow 0.3s; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+    .form-field select option { background: #fff; }
+    .radio-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .radio-pill { padding: 0.5rem 1rem; border: 1px solid rgba(13,27,42,0.15); border-radius: 6px; background: transparent; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+    .radio-pill.sel { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold-dark); }
+    .fee-preview { background: rgba(201,168,76,0.07); border: 1px solid rgba(201,168,76,0.25); border-radius: 8px; padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-top: 0.2rem; }
+    .fee-preview .fp-lbl { font-size: 0.95rem; color: var(--text-muted); }
+    .fee-preview .fp-val { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-dark); font-weight: 600; }
+    .decl-row { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.9rem; background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.15); border-radius: 8px; }
+    .decl-row input[type=checkbox] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: var(--gold-dark); }
+    .decl-row span { font-size: 0.97rem; color: var(--text-muted); line-height: 1.5; }
+    .decl-row a { color: var(--gold-dark); text-decoration: none; }
+    .modal-btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 1rem; }
+    .m-back-btn { background: transparent; border: 1px solid rgba(13,27,42,0.15); color: var(--text-muted); padding: 0.8rem 1.8rem; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+    .m-back-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .m-next-btn { background: var(--gold); border: none; color: var(--navy); padding: 0.8rem 2.2rem; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+    .m-next-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+    .m-next-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+    .section-lbl { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-weight: 600; }
+    .section-lbl::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg,rgba(201,168,76,0.4),transparent); }
+    .succ-screen { text-align: center; padding: 1.5rem 0; }
+    .succ-icon { width: 75px; height: 75px; border-radius: 50%; background: rgba(201,168,76,0.1); border: 2px solid var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .succ-screen h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .succ-screen p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+    .app-id { display: inline-block; margin-top: 1rem; padding: 0.5rem 1.4rem; border: 1px solid rgba(201,168,76,0.4); border-radius: 8px; background: rgba(201,168,76,0.07); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold-dark); letter-spacing: 2px; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--navy); border-top: 1px solid rgba(201,168,76,0.15); text-align: center; padding: 2rem; color: rgba(255,255,255,0.35); font-size: 1rem; letter-spacing: 1px; }
+    .footer span { color: var(--gold); }
+
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+    @media (max-width: 768px) { .nav-links{display:none;} .steps-grid{grid-template-columns:1fr 1fr;} .btn-secondary{margin-left:0;margin-top:1rem;} .cta-box{padding:2rem 1.5rem;} .form-grid{grid-template-columns:1fr;} .form-field.span2{grid-column:span 1;} .table-toolbar{flex-direction:column;align-items:flex-start;} .hero-content{padding:0 1.5rem 3.5rem;} }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="home.html" class="logo">SRM<span>IST</span></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li class="active"><a href="admissions.html">Admissions</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ SRMJEEE 2026 · Applications Open</div>
+    <h1>Shape Your<br><em>Future Here</em></h1>
+    <p>Explore world-class engineering programs with cutting-edge curriculum, industry partnerships, and state-of-the-art infrastructure at SRMIST.</p>
+  </div>
+</section>
+
+<!-- FEE TABLE -->
+<section class="section fee-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">💰 Fee Structure</span>
+      <h2>SRMJEEE Enrollment &amp; <span>Fee Scales</span></h2>
+      <p>Transparent annual tuition scales for 2026 batch. Click any column header to sort. Merit-based scholarships available.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="fee-table-wrapper">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search course…" oninput="filterTable()">
+        </div>
+        <div class="row-count">Showing <span id="visibleCount">5</span> of 5 courses</div>
+      </div>
+      <table class="fee-table" id="feeTable">
+        <thead>
+          <tr>
+            <th style="width:36%" onclick="sortTable(0)"><span class="sort-wrap">Course <span class="sort-arrows"><span class="arr arr-up"></span><span class="arr arr-dn"></span></span></span></th>
+            <th style="width:14%" onclick="sortTable(1)"><span class="sort-wrap">Duration <span class="sort-arrows"><span class="arr arr-up"></span><span class="arr arr-dn"></span></span></span></th>
+            <th style="width:22%" onclick="sortTable(2)"><span class="sort-wrap">Annual Fee <span class="sort-arrows"><span class="arr arr-up"></span><span class="arr arr-dn"></span></span></span></th>
+            <th style="width:14%" onclick="sortTable(3)"><span class="sort-wrap">Seats <span class="sort-arrows"><span class="arr arr-up"></span><span class="arr arr-dn"></span></span></span></th>
+            <th style="width:14%;cursor:default;">Apply</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS STEPS -->
+<section class="section" style="background:var(--cream-dark);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🚀 How to Apply</span>
+      <h2>Admission <span>Process</span></h2>
+      <p>Simple 4-step process to secure your seat at SRMIST.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><span class="step-num">01</span><span class="step-icon">📝</span><h3>Register Online</h3><p>Create your SRMJEEE account and fill in your personal and academic details accurately.</p></div>
+      <div class="step-card"><span class="step-num">02</span><span class="step-icon">📚</span><h3>Appear for Exam</h3><p>Attend SRMJEEE in Phase 1 (April) or Phase 2 (June) at your preferred exam center.</p></div>
+      <div class="step-card"><span class="step-num">03</span><span class="step-icon">🏆</span><h3>Get Rank &amp; Counselling</h3><p>Based on your rank, attend online counselling and choose your preferred branch.</p></div>
+      <div class="step-card"><span class="step-num">04</span><span class="step-icon">🎓</span><h3>Confirm Seat</h3><p>Pay the admission fee, submit documents, and confirm your seat to begin your journey.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">❓ FAQ</span>
+      <h2>Admission <span>Help</span> FAQ</h2>
+      <p>Everything you need to know about joining SRMIST.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-wrapper">
+      <div class="faq-item"><button class="faq-trigger">When are entrance registrations active?<span class="arrow">▼</span></button><div class="faq-content"><p>National slot bookings are actively generated inside Phase 1 (April) and Phase 2 (June) brackets for 2026. Online registration opens in January and closes one week before each phase.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger">What is the eligibility criteria for B.Tech?<span class="arrow">▼</span></button><div class="faq-content"><p>Candidates must have passed 10+2 with Physics, Chemistry, and Mathematics with a minimum aggregate of 60%. A valid SRMJEEE / JEE Main score is required.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger">Are scholarships available for meritorious students?<span class="arrow">▼</span></button><div class="faq-content"><p>Yes! SRMIST offers merit-based scholarships up to 100% tuition fee waiver based on SRMJEEE rank, JEE Main rank, and board exam scores. Special scholarships are also available for sports achievers and economically weaker sections.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger">What documents are required during admission?<span class="arrow">▼</span></button><div class="faq-content"><p>Required documents include: 10th &amp; 12th mark sheets, Transfer Certificate, Migration Certificate, Community Certificate (if applicable), SRMJEEE Hall Ticket &amp; Score Card, Passport-size photographs, and Aadhar Card.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger">Is hostel accommodation available for freshers?<span class="arrow">▼</span></button><div class="faq-content"><p>SRMIST provides fully-equipped hostel facilities for both male and female students on campus. Accommodation is allocated on a first-come, first-served basis after seat confirmation. Amenities include Wi-Fi, mess, gym, and 24/7 security.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to Begin Your Journey?</h2>
+      <p>Applications for the 2026 batch are now open. Secure your seat today and be part of SRMIST's legacy of excellence.</p>
+      <button class="btn-primary" onclick="openModal(null)">🚀 Apply Now</button>
+      <a href="contact.html" class="btn-secondary">📞 Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 <span>SRMIST</span> Main Campus. All Rights Reserved. | Designed with ⚡ for the future.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head">
+      <h2 id="modalTitle">Apply — SRMIST 2026</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-progress" id="modalProgress">
+      <div class="mp-step active" data-s="0">Personal</div>
+      <div class="mp-step" data-s="1">Academic</div>
+      <div class="mp-step" data-s="2">Program</div>
+      <div class="mp-step" data-s="3">Review</div>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const courseData = [
+  { name:'B.Tech Computer Science (Core)',  badge:'popular', badgeTxt:'Most Popular', duration:'4 Years', durationNum:4, fee:450000, feeStr:'INR 4,50,000', seats:240 },
+  { name:'B.Tech AI & Machine Learning',    badge:'new',     badgeTxt:'Trending',     duration:'4 Years', durationNum:4, fee:400000, feeStr:'INR 4,00,000', seats:120 },
+  { name:'B.Tech Electronics & Comm (ECE)', badge:'',        badgeTxt:'',             duration:'4 Years', durationNum:4, fee:250000, feeStr:'INR 2,50,000', seats:180 },
+  { name:'B.Tech Mechanical Engineering',   badge:'',        badgeTxt:'',             duration:'4 Years', durationNum:4, fee:200000, feeStr:'INR 2,00,000', seats:90  },
+  { name:'B.Tech Civil Engineering',        badge:'',        badgeTxt:'',             duration:'4 Years', durationNum:4, fee:180000, feeStr:'INR 1,80,000', seats:60  },
+];
+let sortColIdx=-1,sortDir=1,filteredData=[...courseData];
+function seatsClass(s){return s>=200?'seats-hi':s>=100?'seats-mid':'seats-lo';}
+function dotClass(s){return s>=200?'dot-hi':s>=100?'dot-mid':'dot-lo';}
+function renderRows(data){
+  const tbody=document.getElementById('tableBody');
+  document.getElementById('visibleCount').textContent=data.length;
+  if(!data.length){tbody.innerHTML='<tr class="no-results-row"><td colspan="5">No courses match your search.</td></tr>';return;}
+  tbody.innerHTML=data.map(r=>`<tr><td>${r.name}${r.badge?`<span class="fee-badge badge-${r.badge}">${r.badgeTxt}</span>`:''}</td><td>${r.duration}</td><td><span class="fee-amount">${r.feeStr}</span></td><td><span class="seats-badge ${seatsClass(r.seats)}"><span class="seats-dot ${dotClass(r.seats)}"></span>${r.seats}</span></td><td><button class="row-apply-btn" onclick="openModal('${r.name.replace(/'/g,"\\'")}')">Apply →</button></td></tr>`).join('');
+}
+function filterTable(){const q=document.getElementById('searchInput').value.toLowerCase();filteredData=courseData.filter(r=>r.name.toLowerCase().includes(q));if(sortColIdx>=0)applySortTo(filteredData);else renderRows(filteredData);}
+function sortTable(col){if(sortColIdx===col)sortDir*=-1;else{sortColIdx=col;sortDir=1;}document.querySelectorAll('.fee-table th').forEach((th,i)=>{th.classList.remove('sort-asc','sort-desc');if(i===col)th.classList.add(sortDir===1?'sort-asc':'sort-desc');});applySortTo(filteredData);}
+function applySortTo(arr){arr.sort((a,b)=>{if(sortColIdx===0)return sortDir*a.name.localeCompare(b.name);if(sortColIdx===1)return sortDir*(a.durationNum-b.durationNum);if(sortColIdx===2)return sortDir*(a.fee-b.fee);if(sortColIdx===3)return sortDir*(a.seats-b.seats);return 0;});renderRows(arr);}
+renderRows(courseData);
+
+const observer=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*120);observer.unobserve(entry.target);}});},{threshold:0.1});
+document.querySelectorAll('.step-card,.faq-item').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.faq-trigger').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement,content=item.querySelector('.faq-content'),isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-content').classList.remove('open');});if(!isOpen){item.classList.add('open');content.classList.add('open');}});});
+
+window.addEventListener('scroll',()=>{document.querySelector('.navbar').style.boxShadow=window.scrollY>50?'0 4px 20px rgba(11,26,46,0.3)':'none';const bg=document.getElementById('heroBg');if(bg)bg.style.transform=`scale(1.06) translateY(${scrollY*0.12}px)`;},{passive:true});
+
+const feeMap={'B.Tech Computer Science (Core)':'INR 4,50,000','B.Tech AI & Machine Learning':'INR 4,00,000','B.Tech Electronics & Comm (ECE)':'INR 2,50,000','B.Tech Mechanical Engineering':'INR 2,00,000','B.Tech Civil Engineering':'INR 1,80,000'};
+const indStates=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Delhi','Jammu & Kashmir','Chandigarh','Puducherry','Others'];
+let mStep=0;
+let mData={fn:'',ln:'',dob:'',gender:'',email:'',phone:'',city:'',state:'',board:'',pct:'',jee:'',srm:'',prog:'',hostel:'',schlr:'',decl:false};
+function openModal(prog){mStep=0;mData={fn:'',ln:'',dob:'',gender:'',email:'',phone:'',city:'',state:'',board:'',pct:'',jee:'',srm:'',prog:prog||'',hostel:'',schlr:'',decl:false};document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';renderModal();}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function updateProgress(){const steps=['Personal','Academic','Program','Review'];document.getElementById('modalProgress').innerHTML=steps.map((s,i)=>`<div class="mp-step${i===mStep?' active':i<mStep?' done':''}" data-s="${i}">${s}</div>`).join('');const titles=['Step 1 — Personal Info','Step 2 — Academic Details','Step 3 — Program Choice','Step 4 — Review & Submit'];document.getElementById('modalTitle').textContent=mStep<4?titles[mStep]:'Application Submitted!';}
+function renderModal(){updateProgress();const c=document.getElementById('modalContent');if(mStep===0)c.innerHTML=buildStep0();else if(mStep===1)c.innerHTML=buildStep1();else if(mStep===2)c.innerHTML=buildStep2();else if(mStep===3)c.innerHTML=buildStep3();else c.innerHTML=buildSuccess();bindModalEvents();}
+function fInput(id,lbl,type,ph,req,val){return`<div class="form-field"><label for="${id}">${lbl}${req?'<span class="req"> *</span>':''}</label><input type="${type}" id="${id}" placeholder="${ph}" value="${val||''}"${req?' required':''}></div>`;}
+function fSelect(id,lbl,opts,val,req){const os=opts.map(o=>`<option value="${o}"${val===o?' selected':''}>${o}</option>`).join('');return`<div class="form-field"><label for="${id}">${lbl}${req?'<span class="req"> *</span>':''}</label><select id="${id}"${req?' required':''}><option value="">— Select —</option>${os}</select></div>`;}
+function fRadio(id,lbl,opts,val,req){const btns=opts.map(o=>`<button type="button" class="radio-pill${val===o?' sel':''}" data-grp="${id}" data-val="${o}">${o}</button>`).join('');return`<div class="form-field span2"><label>${lbl}${req?'<span class="req"> *</span>':''}</label><div class="radio-group" id="${id}">${btns}</div></div>`;}
+function btnRow(showBack,nextTxt,disabled){return`<div class="modal-btn-row">${showBack?'<button class="m-back-btn" id="mBackBtn">← Back</button>':'<span></span>'}<button class="m-next-btn" id="mNextBtn"${disabled?' disabled':''}>${nextTxt}</button></div>`;}
+function buildStep0(){const d=mData;return`<div class="section-lbl">Personal Information</div><div class="form-grid">${fInput('m-fn','First Name','text','Eg. Arjun',true,d.fn)}${fInput('m-ln','Last Name','text','Eg. Kumar',true,d.ln)}${fInput('m-dob','Date of Birth','date','',true,d.dob)}${fInput('m-email','Email Address','email','yourname@gmail.com',true,d.email)}${fInput('m-phone','Mobile Number','tel','10-digit number',true,d.phone)}${fSelect('m-state','State / UT',indStates,d.state,true)}${fInput('m-city','City','text','Your city',true,d.city)}${fRadio('m-gender','Gender',['Male','Female','Other'],d.gender,true)}</div>${btnRow(false,'Next →',false)}`;}
+function buildStep1(){const d=mData;const boards=['CBSE','ICSE','State Board – Tamil Nadu','State Board – Andhra Pradesh','State Board – Karnataka','State Board – Maharashtra','State Board – UP','State Board – Others','IB / Cambridge'];return`<div class="section-lbl">Academic Details</div><div class="form-grid">${fSelect('m-board','12th Board',boards,d.board,true)}${fInput('m-pct','12th Aggregate %','number','Eg. 87.5',true,d.pct)}${fInput('m-jee','JEE Main Rank (optional)','number','Leave blank if not appeared',false,d.jee)}${fInput('m-srm','SRMJEEE Score / Rank','number','Enter your rank',true,d.srm)}</div>${btnRow(true,'Next →',false)}`;}
+function buildStep2(){const d=mData;const progs=Object.keys(feeMap);const feePill=d.prog&&feeMap[d.prog]?`<div class="form-field span2"><div class="fee-preview"><span class="fp-lbl">Annual Tuition Fee</span><span class="fp-val">${feeMap[d.prog]}</span></div></div>`:'';return`<div class="section-lbl">Program &amp; Preferences</div><div class="form-grid">${fSelect('m-prog','Preferred Program',progs,d.prog,true)}<div class="form-field"></div>${feePill}${fRadio('m-hostel','Hostel Accommodation?',['Yes','No','Maybe Later'],d.hostel,true)}${fRadio('m-schlr','Apply for Scholarship?',['Yes','No'],d.schlr,true)}</div>${btnRow(true,'Review →',false)}`;}
+function trow(k,v){return`<tr><td style="color:var(--text-muted);font-size:0.95rem;padding:0.45rem 0;width:44%">${k}</td><td style="font-size:1rem;font-weight:600;color:var(--text-dark);padding:0.45rem 0">${v||'—'}</td></tr>`;}
+function buildStep3(){const d=mData;const fee=d.prog&&feeMap[d.prog]?`<span style="color:var(--gold-dark)">${feeMap[d.prog]}</span>`:'—';return`<div class="section-lbl">Review Your Application</div><div style="background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:1.2rem;"><table style="width:100%;border-collapse:collapse;">${trow('Full Name',(d.fn+' '+d.ln).trim())}${trow('Date of Birth',d.dob)}${trow('Gender',d.gender)}${trow('Email',d.email)}${trow('Mobile',d.phone)}${trow('City / State',[d.city,d.state].filter(Boolean).join(', '))}${trow('12th Board',d.board)}${trow('12th Aggregate',d.pct?d.pct+'%':'—')}${trow('JEE Main Rank',d.jee||'Not appeared')}${trow('SRMJEEE Rank',d.srm)}${trow('Program',d.prog)}${trow('Annual Fee',fee)}${trow('Hostel',d.hostel)}${trow('Scholarship',d.schlr)}</table></div><div class="decl-row" style="margin-bottom:0.5rem;"><input type="checkbox" id="m-decl" ${d.decl?'checked':''}><span>I declare all information is accurate. I agree to SRMIST <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.</span></div><div class="modal-btn-row"><button class="m-back-btn" id="mBackBtn">← Edit</button><button class="m-next-btn" id="mSubmitBtn" ${d.decl?'':'disabled'}>🚀 Submit Application</button></div>`;}
+function buildSuccess(){const appId='SRM-2026-'+Math.floor(10000+Math.random()*90000);return`<div class="succ-screen"><div class="succ-icon">✓</div><h3>Application Submitted!</h3><p>Hi <strong>${mData.fn}</strong>, your application for<br><strong style="color:var(--navy)">${mData.prog}</strong> has been received.</p><p style="margin-top:0.7rem;font-size:1rem;">Confirmation sent to <span style="color:var(--gold-dark)">${mData.email}</span></p><div class="app-id">${appId}</div><p style="margin-top:1rem;font-size:0.95rem;color:var(--text-muted);">Keep this ID safe. Admission team will contact you within 3–5 working days.</p><button class="m-next-btn" style="margin:1.5rem auto 0;display:inline-flex;" onclick="closeModal()">Close</button></div>`;}
+function validateStep(s){const d=mData;if(s===0)return d.fn&&d.ln&&d.dob&&d.email&&d.phone&&d.city&&d.state&&d.gender;if(s===1)return d.board&&d.pct&&d.srm;if(s===2)return d.prog&&d.hostel&&d.schlr;if(s===3)return d.decl;return true;}
+function bindModalEvents(){const map={'m-fn':'fn','m-ln':'ln','m-dob':'dob','m-email':'email','m-phone':'phone','m-city':'city','m-pct':'pct','m-jee':'jee','m-srm':'srm'};Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.addEventListener('input',e=>mData[key]=e.target.value);});['m-state','m-board','m-prog'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const key=id==='m-state'?'state':id==='m-board'?'board':'prog';el.addEventListener('change',e=>{mData[key]=e.target.value;if(key==='prog')renderModal();});});document.querySelectorAll('.radio-pill').forEach(btn=>{btn.addEventListener('click',e=>{const grp=e.target.dataset.grp,val=e.target.dataset.val;if(grp==='m-gender')mData.gender=val;else if(grp==='m-hostel')mData.hostel=val;else if(grp==='m-schlr')mData.schlr=val;document.querySelectorAll(`.radio-pill[data-grp="${grp}"]`).forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel');});});const declEl=document.getElementById('m-decl');if(declEl)declEl.addEventListener('change',e=>{mData.decl=e.target.checked;const sb=document.getElementById('mSubmitBtn');if(sb)sb.disabled=!e.target.checked;});const nextBtn=document.getElementById('mNextBtn');if(nextBtn)nextBtn.addEventListener('click',()=>{if(validateStep(mStep)){mStep++;renderModal();document.getElementById('modalBox').scrollTop=0;}else{nextBtn.textContent='⚠ Fill required fields';setTimeout(()=>nextBtn.textContent=mStep<2?'Next →':'Review →',1800);}});const backBtn=document.getElementById('mBackBtn');if(backBtn)backBtn.addEventListener('click',()=>{mStep--;renderModal();document.getElementById('modalBox').scrollTop=0;});const subBtn=document.getElementById('mSubmitBtn');if(subBtn)subBtn.addEventListener('click',()=>{if(mData.decl){mStep=4;renderModal();}});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>

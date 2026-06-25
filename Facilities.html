@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facilities | SRMIST Kattankulathur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --gold-dark: #8B6914;
+      --navy: #0B1A2E;
+      --navy-mid: #132340;
+      --navy-light: #1E3A5F;
+      --cream: #F5F0E8;
+      --cream-dark: #EBE4D4;
+      --text-dark: #0D1B2A;
+      --text-muted: #5A6A7A;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;min-height:100vh;font-size:18px;}
+
+    /* ── NAVBAR ── */
+    .navbar{position:fixed;top:0;width:100%;z-index:100;background:rgba(11,26,46,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 2rem;animation:slideDown 0.8s ease forwards;}
+    @keyframes slideDown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .nav-container{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:75px;}
+    .logo{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;text-decoration:none;color:#fff;letter-spacing:2px;}
+    .logo span{color:var(--gold);}
+    .nav-links{list-style:none;display:flex;gap:.2rem;}
+    .nav-links a{text-decoration:none;color:rgba(255,255,255,0.75);font-family:'DM Sans',sans-serif;font-weight:500;font-size:1rem;letter-spacing:1px;text-transform:uppercase;padding:.5rem 1rem;border-radius:4px;transition:all .3s;}
+    .nav-links a:hover,.nav-links .active a{color:var(--gold-light);}
+
+    /* ── HERO ── */
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 2rem 60px;background:var(--navy);overflow:hidden;}
+    .hero-bg-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 110%, rgba(201,168,76,0.15) 0%, transparent 70%);pointer-events:none;}
+    .hero-inner{position:relative;z-index:2;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:3px;text-transform:uppercase;padding:.5rem 1.5rem;border-radius:30px;margin-bottom:2rem;animation:fadeInUp .8s .2s both;}
+    .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,7vw,5.8rem);font-weight:600;line-height:1.1;animation:fadeInUp .8s .4s both;}
+    .hero h1 .line1{color:#fff;display:block;}
+    .hero h1 .line2{display:block;color:var(--gold-light);font-style:italic;animation:fadeInUp .8s .4s both;}
+    .hero p{margin-top:1.5rem;font-size:1.3rem;font-weight:300;color:rgba(255,255,255,0.65);max-width:660px;margin-left:auto;margin-right:auto;line-height:1.7;animation:fadeInUp .8s .6s both;}
+    .hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;animation:fadeInUp .8s .8s both;}
+    .stat-item{text-align:center;padding:1.2rem 2rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:12px;transition:transform .3s,box-shadow .3s;}
+    .stat-item:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(201,168,76,0.2);}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--gold);}
+    .stat-label{font-size:0.95rem;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-top:.3rem;}
+    .scroll-cue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,0.4);font-size:.95rem;letter-spacing:2px;text-transform:uppercase;animation:fadeInUp 1s 1.2s both;}
+    .scroll-cue .cue-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+    @keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+    /* ── SECTION ── */
+    .section{padding:100px 2rem;}
+    .container{max-width:1200px;margin:0 auto;}
+    .section-header{text-align:center;margin-bottom:60px;}
+    .section-tag{font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1rem;}
+    .section-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,4.5vw,3.8rem);font-weight:600;line-height:1.2;color:var(--navy);}
+    .section-header h2 span{color:var(--gold-dark);font-style:italic;}
+    .section-header p{margin-top:1rem;color:var(--text-muted);font-size:1.15rem;max-width:640px;margin-left:auto;margin-right:auto;}
+    .divider{width:80px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:1.5rem auto 0;border-radius:2px;}
+
+    /* ── FACILITY CARDS ── */
+    .facilities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+    .facility-card{position:relative;background:#fff;border:0.5px solid rgba(13,27,42,0.12);border-radius:16px;padding:2.2rem 1.8rem 1.8rem;overflow:hidden;cursor:default;opacity:0;transform:translateY(40px);transition:transform .35s,box-shadow .35s,border-color .35s,opacity .6s;}
+    .facility-card.visible{opacity:1;transform:translateY(0);}
+    .facility-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s;}
+    .facility-card:hover{transform:scale(1.02) translateY(-6px);box-shadow:0 12px 40px rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.4);}
+    .facility-card:hover::before{transform:scaleX(1);}
+    .facility-card:hover .fc-icon-wrap{background:rgba(201,168,76,0.2);border-color:var(--gold);}
+    .facility-card:hover .fc-title{color:var(--gold-dark);}
+    .fc-number{position:absolute;top:1rem;right:1.3rem;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:rgba(201,168,76,0.1);line-height:1;pointer-events:none;}
+    .fc-icon-wrap{width:58px;height:58px;border-radius:12px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin-bottom:1.2rem;transition:all .35s;}
+    .fc-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--navy);margin-bottom:.6rem;transition:color .3s;}
+    .fc-desc{font-size:1.05rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.1rem;}
+    .fc-stats{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem;}
+    .fc-stat{display:flex;flex-direction:column;gap:2px;}
+    .fc-stat-val{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--gold-dark);}
+    .fc-stat-lbl{font-size:.85rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;}
+    .fc-tag{display:inline-block;padding:.25rem .9rem;border-radius:20px;border:1px solid rgba(201,168,76,0.25);background:rgba(201,168,76,0.07);color:var(--gold-dark);font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;}
+
+    /* ── INFRA CARDS ── */
+    .infra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+    .infra-card{background:#fff;border:0.5px solid rgba(13,27,42,0.12);border-radius:16px;overflow:hidden;opacity:0;transform:translateY(30px);transition:transform .35s,box-shadow .35s,border-color .35s,opacity .6s;}
+    .infra-card.visible{opacity:1;transform:translateY(0);}
+    .infra-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 12px 40px rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.35);}
+    .infra-banner{height:200px;background-size:cover;background-position:center;position:relative;overflow:hidden;}
+    .infra-banner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(11,26,46,.7));}
+    .infra-body{padding:1.6rem 1.7rem 1.8rem;}
+    .infra-body h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--navy);margin-bottom:.55rem;}
+    .infra-body p{font-size:1.05rem;color:var(--text-muted);line-height:1.65;}
+
+    /* ── SPORTS ── */
+    .sports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+    .sport-pill{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem;background:#fff;border:0.5px solid rgba(13,27,42,0.12);border-radius:12px;opacity:0;transform:translateX(-20px);transition:all .35s,opacity .5s,transform .5s;}
+    .sport-pill.visible{opacity:1;transform:translateX(0);}
+    .sport-pill:hover{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,0.4);transform:translateX(6px);}
+    .sport-icon{font-size:1.7rem;flex-shrink:0;}
+    .sport-name{font-family:'DM Sans',sans-serif;font-weight:500;font-size:1.05rem;color:var(--text-dark);}
+
+    /* ── HOSTEL ── */
+    .hostel-split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;}
+    @media(max-width:768px){.hostel-split{grid-template-columns:1fr;}}
+    .hostel-info h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--navy);margin-bottom:1rem;}
+    .hostel-info p{color:var(--text-muted);font-size:1.1rem;line-height:1.75;margin-bottom:1.5rem;}
+    .hostel-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+    .hostel-list li{display:flex;align-items:center;gap:.7rem;color:var(--text-dark);font-size:1.05rem;}
+    .hostel-list li::before{content:'▸';color:var(--gold-dark);font-size:1rem;flex-shrink:0;}
+    .hostel-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .h-stat{background:#fff;border:0.5px solid rgba(13,27,42,0.12);border-radius:12px;padding:1.3rem;text-align:center;transition:all .3s;}
+    .h-stat:hover{border-color:rgba(201,168,76,0.4);box-shadow:0 4px 16px rgba(201,168,76,0.12);}
+    .h-stat-val{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:600;color:var(--gold-dark);}
+    .h-stat-lbl{font-size:.92rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:.3rem;}
+
+    /* ── TECH GRID ── */
+    .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+    .tech-card{background:var(--navy);border:1px solid rgba(201,168,76,0.15);border-radius:16px;padding:1.8rem;text-align:center;opacity:0;transform:scale(.92);transition:all .35s,opacity .5s,transform .5s;}
+    .tech-card.visible{opacity:1;transform:scale(1);}
+    .tech-card:hover{border-color:rgba(201,168,76,0.4);box-shadow:0 8px 30px rgba(11,26,46,0.3);transform:scale(1.04);}
+    .tech-card-icon{font-size:2.6rem;margin-bottom:.9rem;display:block;}
+    .tech-card h4{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold-light);margin-bottom:.6rem;}
+    .tech-card p{font-size:1rem;color:rgba(255,255,255,0.55);line-height:1.6;}
+
+    /* ── CTA ── */
+    .cta-section{padding:80px 2rem;text-align:center;background:var(--navy);}
+    .cta-box{max-width:700px;margin:0 auto;padding:3.5rem 3rem;}
+    .cta-box h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3rem);font-weight:600;color:#fff;margin-bottom:1rem;}
+    .cta-box p{color:rgba(255,255,255,0.55);margin-bottom:2rem;font-size:1.15rem;}
+    .btn-primary{display:inline-flex;align-items:center;gap:.8rem;padding:1.1rem 2.8rem;background:var(--gold);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:50px;cursor:pointer;text-decoration:none;transition:all .3s;}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 10px 30px rgba(201,168,76,0.4);}
+
+    /* ── FOOTER ── */
+    .footer{background:var(--navy);border-top:1px solid rgba(201,168,76,0.15);text-align:center;padding:2rem;color:rgba(255,255,255,0.35);font-size:1rem;letter-spacing:1px;}
+    .footer span{color:var(--gold);}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:768px){.nav-links{display:none;}.hero-stats{gap:1rem;}.facilities-grid{grid-template-columns:1fr;}.cta-box{padding:2rem 1.5rem;}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="home.html" class="logo">SRM<span>IST</span></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li class="active"><a href="facilities.html">Facilities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">🏛️ SRMIST · Kattankulathur Campus</div>
+    <h1>
+      <span class="line1">World-Class</span>
+      <span class="line2">Campus Facilities</span>
+    </h1>
+    <p>600+ acres of innovation — where India's largest private university campus meets cutting-edge infrastructure, elite sports facilities, and a thriving student ecosystem.</p>
+    
+  </div>
+  <div class="scroll-cue"><span>Explore</span><div class="cue-line"></div></div>
+</section>
+
+<!-- FACILITY CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏗️ Campus Infrastructure</span>
+      <h2>Core <span>Facilities</span></h2>
+      <p>Everything you need to learn, grow, and thrive — all within walking distance at SRMIST Kattankulathur.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-card"><div class="fc-number">01</div><div class="fc-icon-wrap">📚</div><div class="fc-title">Sir C.V. Raman Library</div><p class="fc-desc">One of South India's most advanced university libraries. Features RFID-automated book tracking, a digital archive of 1 lakh+ volumes, IEEE &amp; Elsevier e-journals, 24/7 reading zones, and silent study halls across 3 massive floors.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">1L+</div><div class="fc-stat-lbl">Volumes</div></div><div class="fc-stat"><div class="fc-stat-val">3</div><div class="fc-stat-lbl">Floors</div></div><div class="fc-stat"><div class="fc-stat-val">24/7</div><div class="fc-stat-lbl">Access</div></div></div><span class="fc-tag">Knowledge Hub</span></div>
+      <div class="facility-card"><div class="fc-number">02</div><div class="fc-icon-wrap">🔬</div><div class="fc-title">Research &amp; Tech Labs</div><p class="fc-desc">200+ specialized laboratories including the SRM Tech Park with GPU clusters for ML research, Robotics &amp; AI labs, a dedicated Biomedical lab, Chemistry wet-labs, and advanced PCB fabrication facilities used by top researchers.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">200+</div><div class="fc-stat-lbl">Labs</div></div><div class="fc-stat"><div class="fc-stat-val">40+</div><div class="fc-stat-lbl">Research Centres</div></div></div><span class="fc-tag">Research Ready</span></div>
+      <div class="facility-card"><div class="fc-number">03</div><div class="fc-icon-wrap">🏆</div><div class="fc-title">Sports Complex</div><p class="fc-desc">Olympic-sized swimming pool, international-level cricket ground, football field, basketball &amp; badminton courts, squash courts, a fully equipped gymnasium, and a 400m athletics track — with dedicated DSYW certified coaches.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">25+</div><div class="fc-stat-lbl">Sports</div></div><div class="fc-stat"><div class="fc-stat-val">Olympic</div><div class="fc-stat-lbl">Pool</div></div></div><span class="fc-tag">Champion Mindset</span></div>
+      <div class="facility-card"><div class="fc-number">04</div><div class="fc-icon-wrap">🏢</div><div class="fc-title">Hostel &amp; Housing</div><p class="fc-desc">18 hostel blocks with fully furnished AC and non-AC rooms. Separate secured blocks for boys and girls, 24/7 biometric security, laundry, in-block study rooms, and high-speed Wi-Fi throughout. Capacity for 12,000+ students.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">18</div><div class="fc-stat-lbl">Blocks</div></div><div class="fc-stat"><div class="fc-stat-val">12K+</div><div class="fc-stat-lbl">Capacity</div></div><div class="fc-stat"><div class="fc-stat-val">24/7</div><div class="fc-stat-lbl">Security</div></div></div><span class="fc-tag">Safe &amp; Comfortable</span></div>
+      <div class="facility-card"><div class="fc-number">05</div><div class="fc-icon-wrap">🍽️</div><div class="fc-title">Cafeteria &amp; Dining</div><p class="fc-desc">10+ dining outlets run by experienced caterers. Serving South Indian, North Indian, Chinese, and Continental options. FSSAI-certified hygienic kitchens, special diet counters, and mess facilities with CCTV-monitored food prep areas.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">10+</div><div class="fc-stat-lbl">Outlets</div></div><div class="fc-stat"><div class="fc-stat-val">FSSAI</div><div class="fc-stat-lbl">Certified</div></div></div><span class="fc-tag">Fuelling Minds</span></div>
+      <div class="facility-card"><div class="fc-number">06</div><div class="fc-icon-wrap">📶</div><div class="fc-title">Wi-Fi Campus</div><p class="fc-desc">1 Gbps fibre-optic backbone blankets the entire 600-acre campus — every classroom, lab, hostel block, cafeteria, and open-air seating zone. Managed by dedicated IT ops team with 99.9% uptime SLA and firewall-protected student network.</p><div class="fc-stats"><div class="fc-stat"><div class="fc-stat-val">1 Gbps</div><div class="fc-stat-lbl">Speed</div></div><div class="fc-stat"><div class="fc-stat-val">600 ac</div><div class="fc-stat-lbl">Coverage</div></div><div class="fc-stat"><div class="fc-stat-val">99.9%</div><div class="fc-stat-lbl">Uptime</div></div></div><span class="fc-tag">Always Connected</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM INFRASTRUCTURE -->
+<section class="section" style="padding-top:20px;background:var(--cream-dark);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏛️ Landmark Buildings</span>
+      <h2>Premium <span>Architecture</span></h2>
+      <p>Iconic structures that define the SRMIST Kattankulathur skyline.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="infra-grid">
+      <div class="infra-card"><div class="infra-banner" style="background-image:url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div><div class="infra-body"><h3>Sir C.V. Raman Library</h3><p>Three-floor automated library with RFID tracking, global e-database access, IEEE journal subscriptions, silent reading halls, and group discussion pods.</p></div></div>
+      <div class="infra-card"><div class="infra-banner" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div><div class="infra-body"><h3>SRM Tech Park</h3><p>Industry-grade GPU clusters for ML/AI research, server farms, incubation spaces, and startup studios co-working areas connecting students with industry mentors.</p></div></div>
+      <div class="infra-card"><div class="infra-banner" style="background-image:url('https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div><div class="infra-body"><h3>Mega Auditoriums</h3><p>Three world-class auditoriums including the 4000-seat "A.M. Jain Auditorium" — Asia's largest university auditorium — hosting international conferences, cultural fests, and TEDx events.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="section" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">⚡ Athletics &amp; Recreation</span>
+      <h2>Sports <span>at SRMIST</span></h2>
+      <p>25+ sports disciplines with professional-grade facilities, certified coaches, and inter-university championship teams.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="sports-grid">
+      <div class="sport-pill"><span class="sport-icon">🏊</span><span class="sport-name">Olympic Swimming Pool</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏏</span><span class="sport-name">International Cricket Ground</span></div>
+      <div class="sport-pill"><span class="sport-icon">⚽</span><span class="sport-name">Football Turf (FIFA Standard)</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏀</span><span class="sport-name">Basketball Courts (×4)</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏸</span><span class="sport-name">Badminton Courts (×8)</span></div>
+      <div class="sport-pill"><span class="sport-icon">🎾</span><span class="sport-name">Tennis Courts (×6)</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏋️</span><span class="sport-name">Modern Gymnasium</span></div>
+      <div class="sport-pill"><span class="sport-icon">🥊</span><span class="sport-name">Boxing &amp; Wrestling Ring</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏃</span><span class="sport-name">400m Athletics Track</span></div>
+      <div class="sport-pill"><span class="sport-icon">🏐</span><span class="sport-name">Volleyball Courts (×4)</span></div>
+      <div class="sport-pill"><span class="sport-icon">🥋</span><span class="sport-name">Kabaddi &amp; Kho-Kho</span></div>
+      <div class="sport-pill"><span class="sport-icon">🎱</span><span class="sport-name">Squash Courts (×4)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSTEL -->
+<section class="section" style="padding-top:20px;background:var(--cream-dark);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏠 Student Housing</span>
+      <h2>Hostel <span>Life</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="hostel-split">
+      <div class="hostel-info">
+        <h3>Home away from home</h3>
+        <p>SRMIST Kattankulathur provides fully secured, modern hostel accommodation for over 12,000 students across 18 dedicated blocks — separate secured wings for boys and girls with stringent biometric access control.</p>
+        <ul class="hostel-list">
+          <li>Fully furnished AC &amp; non-AC room options</li>
+          <li>24/7 biometric entry &amp; CCTV surveillance</li>
+          <li>High-speed campus Wi-Fi in every room</li>
+          <li>In-block laundry, ironing, and housekeeping</li>
+          <li>Dedicated study rooms in every block</li>
+          <li>Sports recreation zones in hostel premises</li>
+          <li>Mess facility with nutritionist-approved menus</li>
+          <li>In-campus medical centre with 24/7 on-call doctor</li>
+        </ul>
+      </div>
+      <div class="hostel-stats">
+        <div class="h-stat"><div class="h-stat-val">18</div><div class="h-stat-lbl">Hostel Blocks</div></div>
+        <div class="h-stat"><div class="h-stat-val">12K+</div><div class="h-stat-lbl">Student Capacity</div></div>
+        <div class="h-stat"><div class="h-stat-val">24/7</div><div class="h-stat-lbl">Medical Support</div></div>
+        <div class="h-stat"><div class="h-stat-val">AC+</div><div class="h-stat-lbl">Room Options</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📡 Digital Infrastructure</span>
+      <h2>Tech <span>Backbone</span></h2>
+      <p>SRMIST's campus-wide digital infrastructure keeps 52,000 students connected and productive at all times.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card"><span class="tech-card-icon">📶</span><h4>1 Gbps Wi-Fi</h4><p>Fibre-optic campus backbone with 1000+ access points covering every corner of the 600-acre campus.</p></div>
+      <div class="tech-card"><span class="tech-card-icon">🖥️</span><h4>Smart Classrooms</h4><p>500+ ICT-enabled smart classrooms with interactive panels, live streaming capability, and digital attendance.</p></div>
+      <div class="tech-card"><span class="tech-card-icon">☁️</span><h4>Cloud Access</h4><p>Students get licensed access to AWS Educate, Microsoft Azure, Google Workspace, and GitHub Pro.</p></div>
+      <div class="tech-card"><span class="tech-card-icon">🔒</span><h4>Cybersecurity</h4><p>Dedicated SOC team, next-gen firewall, content filtering, and isolated secure lab networks for research.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Experience SRMIST Yourself</h2>
+      <p>See the campus come alive — explore our photo gallery and witness world-class facilities for yourself.</p>
+      <a href="gallery.html" class="btn-primary">⚡ Enter the Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 <span>SRMIST</span> Kattankulathur Campus. All Rights Reserved. | Designed with ⚡ for the future.</p>
+</footer>
+
+<script>
+
+const observer=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*100);observer.unobserve(entry.target);}});},{threshold:.1});
+document.querySelectorAll('.facility-card,.infra-card,.sport-pill,.tech-card').forEach(el=>observer.observe(el));
+window.addEventListener('scroll',()=>{document.querySelector('.navbar').style.boxShadow=window.scrollY>50?'0 4px 20px rgba(11,26,46,0.3)':'none';});
+</script>
+</body>
+</html>

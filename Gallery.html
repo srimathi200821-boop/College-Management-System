@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery | SRMIST Kattankulathur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary-neon: #00f5ff;
+      --secondary-neon: #ff006e;
+      --accent-gold: #ffd700;
+      --bg-dark: #020b18;
+      --bg-card: rgba(0,245,255,0.04);
+      --border-glow: rgba(0,245,255,0.25);
+      --text-primary: #e8f4ff;
+      --text-muted: rgba(232,244,255,0.55);
+      --glass: rgba(2,11,24,0.75);
+    }
+
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Rajdhani',sans-serif;
+      background:#F5F0E8;
+      color:var(--text-primary);
+      overflow-x:hidden;
+      min-height:100vh;
+      font-size:18px;
+    }
+
+    .bg-gradient {
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background:
+        linear-gradient(180deg,
+          #0B1A2E 0%,
+          #132340 25%,
+          #1E3A5F 45%,
+          #2d4a6e 55%,
+          #c8b99a 70%,
+          #e0d5c0 82%,
+          #EBE4D4 91%,
+          #F5F0E8 100%
+        );
+    }
+    .grid-overlay {
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size:60px 60px;
+      animation:gridPulse 8s ease-in-out infinite;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.05) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.05) 100%);
+    }
+    @keyframes gridPulse { 0%,100%{opacity:.4;} 50%{opacity:1;} }
+
+    .particle {
+      position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+      animation:floatUp linear infinite; opacity:0;
+    }
+    @keyframes floatUp {
+      0%   { transform:translateY(100vh) scale(0); opacity:0; }
+      10%  { opacity:.6; }
+      90%  { opacity:.4; }
+      100% { transform:translateY(-10vh) scale(1); opacity:0; }
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position:fixed; top:0; width:100%; z-index:100;
+      background:rgba(11,26,46,0.92); backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(201,168,76,0.2); padding:0 2rem;
+      animation:slideDown 0.8s ease forwards;
+    }
+    @keyframes slideDown { from{transform:translateY(-100%);opacity:0;} to{transform:translateY(0);opacity:1;} }
+    .nav-container {
+      max-width:1300px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; height:80px;
+    }
+    .logo {
+      font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900;
+      text-decoration:none; color:var(--text-primary); letter-spacing:2px;
+      text-shadow:0 0 20px rgba(201,168,76,0.5); transition:text-shadow .3s;
+    }
+    .logo:hover { text-shadow:0 0 40px rgba(201,168,76,0.8),0 0 80px rgba(201,168,76,0.4); }
+    .logo span { color:#C9A84C; }
+    .nav-links { list-style:none; display:flex; gap:.2rem; }
+    .nav-links a {
+      text-decoration:none; color:var(--text-muted); font-family:'Rajdhani',sans-serif;
+      font-weight:600; font-size:1.15rem; letter-spacing:1.5px; text-transform:uppercase;
+      padding:.5rem 1rem; border-radius:4px; transition:all .3s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:0; left:50%; right:50%;
+      height:2px; background:#C9A84C;
+      transition:all .3s; box-shadow:0 0 8px rgba(201,168,76,0.6);
+    }
+    .nav-links a:hover, .nav-links .active a { color:#E8D08A; text-shadow:0 0 12px rgba(201,168,76,0.5); }
+    .nav-links a:hover::after, .nav-links .active a::after { left:10%; right:10%; }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative; z-index:1; min-height:55vh;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:120px 2rem 60px;
+    }
+    .hero-badge {
+      display:inline-block;
+      background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.35);
+      color:#E8D08A; font-family:'Orbitron',sans-serif;
+      font-size:1.05rem; letter-spacing:3px; text-transform:uppercase;
+      padding:.5rem 1.5rem; border-radius:30px; margin-bottom:2rem;
+      animation:fadeInUp .8s .2s both;
+      box-shadow:0 0 20px rgba(201,168,76,0.1), inset 0 0 20px rgba(201,168,76,0.05);
+    }
+    .hero h1 {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(3rem,6vw,5.5rem);
+      font-weight:900; line-height:1.1;
+      animation:fadeInUp .8s .4s both;
+    }
+    .hero h1 .line1 { color:var(--text-primary); display:block; }
+    .hero h1 .line2 {
+      display:block;
+      background:linear-gradient(90deg, #C9A84C, #E8D08A, #ffd700, #C9A84C);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; background-size:200% 100%;
+      animation:fadeInUp .8s .4s both, gradientShift 4s linear infinite;
+    }
+    @keyframes gradientShift { 0%{background-position:0% 50%;} 100%{background-position:200% 50%;} }
+    .hero p {
+      margin-top:1.5rem; font-size:1.35rem; font-weight:300;
+      color:var(--text-muted); max-width:580px; margin-left:auto; margin-right:auto;
+      line-height:1.7; animation:fadeInUp .8s .6s both;
+    }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ── FILTER TABS ── */
+    .gallery-section { position:relative; z-index:1; padding:20px 2rem 80px; }
+    .container { max-width:1300px; margin:0 auto; }
+
+    .filter-bar {
+      display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center;
+      margin-bottom:3rem; animation:fadeInUp .8s .8s both;
+    }
+    .filter-btn {
+      font-family:'Orbitron',sans-serif; font-size:0.88rem; font-weight:600;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:.65rem 1.6rem; border-radius:30px; cursor:pointer;
+      border:1px solid rgba(201,168,76,.3);
+      background:rgba(201,168,76,0.05); color:var(--text-muted);
+      transition:all .3s; position:relative; overflow:hidden;
+    }
+    .filter-btn::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, #C9A84C, #8B6914);
+      opacity:0; transition:opacity .3s;
+    }
+    .filter-btn span { position:relative; z-index:1; }
+    .filter-btn:hover { color:#0B1A2E; border-color:#C9A84C; transform:translateY(-2px); box-shadow:0 0 20px rgba(201,168,76,.3); }
+    .filter-btn:hover::before { opacity:1; }
+    .filter-btn.active { color:#0B1A2E; border-color:#C9A84C; box-shadow:0 0 20px rgba(201,168,76,.4); }
+    .filter-btn.active::before { opacity:1; }
+
+    /* ── GALLERY GRID ── */
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      grid-auto-rows:220px;
+      gap:14px;
+    }
+
+    .gallery-item:nth-child(1)  { grid-column:span 2; grid-row:span 2; }
+    .gallery-item:nth-child(5)  { grid-column:span 2; }
+    .gallery-item:nth-child(8)  { grid-column:span 2; grid-row:span 2; }
+    .gallery-item:nth-child(11) { grid-column:span 2; }
+    .gallery-item:nth-child(14) { grid-column:span 3; }
+
+    .gallery-item {
+      position:relative; overflow:hidden; border-radius:16px;
+      border:1px solid rgba(201,168,76,.15); cursor:pointer;
+      opacity:0; transform:scale(.94) translateY(20px);
+      transition:opacity .5s ease, transform .5s ease, border-color .3s, box-shadow .3s;
+    }
+    .gallery-item.visible { opacity:1; transform:scale(1) translateY(0); }
+
+    .gallery-item img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .55s cubic-bezier(.25,.8,.25,1), filter .55s;
+      filter:brightness(.85) saturate(.9);
+      display:block;
+    }
+    .gallery-item:hover { border-color:rgba(201,168,76,.6); box-shadow:0 0 40px rgba(201,168,76,.2), 0 8px 30px rgba(0,0,0,.5); }
+    .gallery-item:hover img { transform:scale(1.08); filter:brightness(1) saturate(1.15); }
+
+    .gallery-item .item-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(11,26,46,.88) 0%, rgba(11,26,46,.2) 50%, transparent 100%);
+      opacity:0; transition:opacity .4s;
+      display:flex; flex-direction:column; justify-content:flex-end; padding:1.2rem 1.3rem;
+    }
+    .gallery-item:hover .item-overlay { opacity:1; }
+    .item-overlay h4 {
+      font-family:'Orbitron',sans-serif; font-size:0.92rem; font-weight:700;
+      color:#E8D08A; letter-spacing:1.5px; text-transform:uppercase;
+      margin-bottom:.3rem; text-shadow:0 0 10px rgba(201,168,76,.6);
+    }
+    .item-overlay p { font-size:1rem; color:var(--text-muted); line-height:1.4; }
+
+    .zoom-icon {
+      position:absolute; top:1rem; right:1rem;
+      width:42px; height:42px; border-radius:50%;
+      background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.4);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.15rem; opacity:0; transform:scale(.7);
+      transition:opacity .3s, transform .3s;
+      backdrop-filter:blur(8px);
+    }
+    .gallery-item:hover .zoom-icon { opacity:1; transform:scale(1); }
+
+    .gallery-item::before {
+      content:''; position:absolute; top:0; left:0;
+      width:40px; height:40px; z-index:2; pointer-events:none;
+      background:linear-gradient(135deg, rgba(201,168,76,.4) 0%, transparent 60%);
+      opacity:0; transition:opacity .4s;
+    }
+    .gallery-item:hover::before { opacity:1; }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;
+      margin-top:3rem; animation:fadeInUp .8s 1s both;
+    }
+    .stat-chip {
+      display:flex; align-items:center; gap:.7rem;
+      padding:.8rem 1.6rem; border-radius:40px;
+      background:rgba(11,26,46,0.07); border:1px solid rgba(201,168,76,.35);
+      font-family:'Orbitron',sans-serif; transition:all .3s;
+    }
+    .stat-chip:hover { border-color:#C9A84C; box-shadow:0 0 20px rgba(201,168,76,.15); }
+    .stat-chip-num { font-size:1.35rem; font-weight:700; color:#C9A84C; text-shadow:0 0 10px rgba(201,168,76,.5); }
+    .stat-chip-lbl { font-size:0.88rem; color:var(--text-muted); letter-spacing:1.5px; text-transform:uppercase; }
+
+    /* ══════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════ */
+    #lightbox {
+      position:fixed; inset:0; z-index:9999;
+      background:rgba(11,26,46,0.97);
+      backdrop-filter:blur(24px);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+      transition:opacity .4s cubic-bezier(.25,.8,.25,1);
+    }
+    #lightbox.open { opacity:1; pointer-events:all; }
+
+    #lightbox::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.025) 1px, transparent 1px);
+      background-size:50px 50px;
+    }
+    #lightbox::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(201,168,76,.06) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 90%, rgba(139,105,20,.05) 0%, transparent 40%);
+    }
+
+    .lb-inner {
+      position:relative; z-index:2;
+      display:flex; flex-direction:column; align-items:center;
+      max-width:90vw; max-height:90vh;
+      animation:lbEnter .4s cubic-bezier(.25,.8,.25,1) both;
+    }
+    @keyframes lbEnter { from{transform:scale(.88) translateY(20px);opacity:0;} to{transform:scale(1) translateY(0);opacity:1;} }
+
+    .lb-frame {
+      position:relative;
+      border:2px solid rgba(201,168,76,.35);
+      border-radius:18px; overflow:hidden;
+      box-shadow:0 0 60px rgba(201,168,76,.2), 0 0 120px rgba(201,168,76,.08), 0 30px 80px rgba(0,0,0,.7);
+    }
+    .lb-frame::before, .lb-frame::after { content:''; position:absolute; z-index:3; pointer-events:none; }
+    .lb-frame::before {
+      top:-2px; left:-2px; width:50px; height:50px;
+      border-top:3px solid #C9A84C; border-left:3px solid #C9A84C;
+      border-radius:18px 0 0 0;
+      box-shadow:0 0 12px rgba(201,168,76,.6), inset 0 0 8px rgba(201,168,76,.2);
+    }
+    .lb-frame::after {
+      bottom:-2px; right:-2px; width:50px; height:50px;
+      border-bottom:3px solid #8B6914; border-right:3px solid #8B6914;
+      border-radius:0 0 18px 0;
+      box-shadow:0 0 12px rgba(139,105,20,.5), inset 0 0 8px rgba(139,105,20,.2);
+    }
+
+    #lb-img {
+      display:block; max-width:85vw; max-height:72vh;
+      width:auto; height:auto; object-fit:contain;
+      border-radius:16px; transition:opacity .3s;
+    }
+
+    .lb-frame.loading::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg, transparent, rgba(201,168,76,.08), transparent);
+      animation:shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
+
+    .lb-caption { margin-top:1.2rem; text-align:center; animation:fadeInUp .4s .15s both; }
+    .lb-caption h3 {
+      font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:700;
+      color:#E8D08A; letter-spacing:2px; text-transform:uppercase;
+      text-shadow:0 0 12px rgba(201,168,76,.6); margin-bottom:.3rem;
+    }
+    .lb-caption p { font-size:1.1rem; color:var(--text-muted); }
+    .lb-counter {
+      font-family:'Orbitron',sans-serif; font-size:0.82rem; color:rgba(201,168,76,.45);
+      letter-spacing:3px; margin-top:.4rem; text-transform:uppercase;
+    }
+
+    .lb-close {
+      position:absolute; top:-16px; right:-16px;
+      width:48px; height:48px; border-radius:50%;
+      background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.5);
+      color:#C9A84C; font-size:1.3rem;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; z-index:4; transition:all .3s;
+      box-shadow:0 0 15px rgba(201,168,76,.3);
+    }
+    .lb-close:hover { background:rgba(201,168,76,.35); box-shadow:0 0 30px rgba(201,168,76,.5); transform:rotate(90deg) scale(1.1); }
+
+    .lb-prev, .lb-next {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:56px; height:56px; border-radius:50%;
+      background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.3);
+      color:#C9A84C; font-size:1.6rem;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; z-index:4; transition:all .3s; backdrop-filter:blur(10px);
+      box-shadow:0 0 15px rgba(201,168,76,.15);
+    }
+    .lb-prev { left:-70px; }
+    .lb-next { right:-70px; }
+    .lb-prev:hover, .lb-next:hover {
+      background:rgba(201,168,76,.2); box-shadow:0 0 30px rgba(201,168,76,.4);
+      transform:translateY(-50%) scale(1.1);
+    }
+
+    .lb-hint {
+      position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+      display:flex; gap:1rem; align-items:center; z-index:2;
+    }
+    .kbd {
+      font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:1px;
+      padding:.3rem .7rem; border-radius:6px;
+      border:1px solid rgba(201,168,76,.2); background:rgba(201,168,76,.05);
+      color:rgba(201,168,76,.5); text-transform:uppercase;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      position:relative; z-index:1; text-align:center; padding:2rem;
+      border-top:1px solid rgba(201,168,76,.3); background:rgba(245,240,232,0.6);
+      color:var(--text-muted); font-size:1.1rem; letter-spacing:1px;
+    }
+    .footer span { color:#C9A84C; }
+
+    @media(max-width:900px) {
+      .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:180px; }
+      .gallery-item:nth-child(1)  { grid-column:span 2; grid-row:span 1; }
+      .gallery-item:nth-child(5)  { grid-column:span 1; }
+      .gallery-item:nth-child(8)  { grid-column:span 2; grid-row:span 1; }
+      .gallery-item:nth-child(11) { grid-column:span 1; }
+      .gallery-item:nth-child(14) { grid-column:span 2; }
+      .lb-prev { left:-18px; }
+      .lb-next { right:-18px; }
+    }
+    @media(max-width:600px) {
+      .nav-links { display:none; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
+      .gallery-item:nth-child(1) { grid-column:span 2; }
+      .lb-prev { left:-14px; width:38px; height:38px; font-size:1rem; }
+      .lb-next { right:-14px; width:38px; height:38px; font-size:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="grid-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="home.html" class="logo">SRM<span>IST</span></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li class="active"><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative;z-index:2;">
+    <div class="hero-badge">📸 SRMIST · Visual Tour</div>
+    <h1>
+      <span class="line1">Campus</span>
+      <span class="line2">Photo Gallery</span>
+    </h1>
+    <p>Explore 600 acres of world-class infrastructure, innovation hubs, and vibrant student life — one frame at a time.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all"><span>All</span></button>
+      <button class="filter-btn" data-filter="campus"><span>Campus</span></button>
+      <button class="filter-btn" data-filter="labs"><span>Labs &amp; Tech</span></button>
+      <button class="filter-btn" data-filter="sports"><span>Sports</span></button>
+      <button class="filter-btn" data-filter="hostel"><span>Hostel</span></button>
+      <button class="filter-btn" data-filter="events"><span>Events</span></button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-cat="campus" data-title="Main Campus Gate" data-desc="The iconic entrance of SRMIST Kattankulathur — 600 acres of innovation awaits.">
+        <img src="main gate 2.jpg" alt="Main Campus Gate" loading="lazy"/>
+        <div class="item-overlay"><h4>Main Campus Gate</h4><p>Iconic entrance to 600 acres of innovation</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs" data-title="Research Laboratory" data-desc="State-of-the-art research labs equipped with GPU clusters and AI workstations.">
+        <img src="reserach lab'.jpg" alt="Research Lab" loading="lazy"/>
+        <div class="item-overlay"><h4>Research Lab</h4><p>GPU clusters &amp; AI workstations</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="campus" data-title="Central Library" data-desc="Sir C.V. Raman Library — 3 floors, 1 lakh+ volumes, and 24/7 access.">
+        <img src="SRM central library.jpg" alt="Central Library" loading="lazy"/>
+        <div class="item-overlay"><h4>Central Library</h4><p>1 Lakh+ volumes across 3 floors</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="sports" data-title="Olympic Swimming Pool" data-desc="International-standard Olympic pool open to all students year round.">
+        <img src="Olympic Swimming Pool.jpg" alt="Swimming Pool" loading="lazy"/>
+        <div class="item-overlay"><h4>Olympic Pool</h4><p>International-standard aquatic facility</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="events" data-title="Dr. T. P. Ganesan Auditorium" data-desc="Dr. T. P. Ganesan Auditorium — one of SRM Kattankulathur's largest event venues, featuring a fully air-conditioned hall with around 4000 seats convocations, cultural festivals, international conferences, seminars, and major university events.">
+        <img src="srm auditorium.jpg" alt="Auditorium" loading="lazy"/>
+        <div class="item-overlay"><h4>Dr. T. P. Ganesan Auditorium</h4><p>Dr. T. P. Ganesan Auditorium — one of SRM Kattankulathur's largest event venues, featuring a fully air-conditioned hall with around 4000 seats</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs" data-title="Robotics Lab" data-desc="Cutting-edge robotics and embedded systems lab for hands-on innovation.">
+        <img src="robotics lab.jpg" alt="Robotics Lab" loading="lazy"/>
+        <div class="item-overlay"><h4>Robotics Lab</h4><p>Hands-on embedded systems &amp; automation</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="campus" data-title="Tech Park Building" data-desc="The SRM Tech Park — a hub for startups, incubation, and industry collaboration.">
+        <img src="SRM tech park.jpg" alt="Tech Park" loading="lazy"/>
+        <div class="item-overlay"><h4>SRM Tech Park</h4><p>Startups, incubation &amp; industry co-labs</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="sports" data-title="Cricket Ground" data-desc="International-level cricket ground with floodlights and professional pitches.">
+        <img src="Cricket Ground.jpg" alt="Cricket Ground" loading="lazy"/>
+        <div class="item-overlay"><h4>Cricket Ground</h4><p>International-level floodlit arena</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="hostel" data-title="Student Hostel Block" data-desc="Modern, secure hostel blocks with AC rooms, Wi-Fi, and 24/7 biometric access.">
+        <img src="Hostel Common Area.jpg" alt="Hostel" loading="lazy"/>
+        <div class="item-overlay"><h4>Hostel Block</h4><p>AC rooms, Wi-Fi &amp; biometric security</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="events" data-title="Cultural Fest" data-desc="Thousands of students celebrate creativity, culture, and innovation at annual fests.">
+        <img src="srm cultural fest.jpg" alt="Cultural Fest" loading="lazy"/>
+        <div class="item-overlay"><h4>Cultural Fest</h4><p>Creativity &amp; culture on a grand stage</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="sports" data-title="Football Turf" data-desc="FIFA-standard synthetic football turf used for inter-university championships.">
+        <img src="Football Turf.jpg" alt="Football Turf" loading="lazy"/>
+        <div class="item-overlay"><h4>Football Turf</h4><p>FIFA-standard synthetic pitch</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs" data-title="Smart Classroom" data-desc="500+ ICT-enabled smart classrooms with interactive panels and live streaming.">
+        <img src="smart classroom.jpg" alt="Smart Classroom" loading="lazy"/>
+        <div class="item-overlay"><h4>Smart Classroom</h4><p>ICT-enabled interactive learning</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="hostel" data-title="Hostel Common Area" data-desc="Recreation and social zones inside every hostel block for student wellbeing.">
+        <img src="common block.jpg" alt="Hostel Common Area" loading="lazy"/>
+        <div class="item-overlay"><h4>Hostel Common Area</h4><p>Recreation &amp; social zones</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="campus" data-title="Campus Aerial View" data-desc="Aerial view of the 600-acre SRMIST Kattankulathur campus — one of India's largest.">
+        <img src="SRM aerial view.jpg" alt="Aerial View" loading="lazy"/>
+        <div class="item-overlay"><h4>Aerial Campus View</h4><p>600 acres of India's largest private campus</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="events" data-title="Hackathon Arena" data-desc="24-hour hackathons with industry mentors and live judging panels.">
+        <img src="srm hackathon.jpg" alt="Hackathon" loading="lazy"/>
+        <div class="item-overlay"><h4>Hackathon Arena</h4><p>24-hour innovation marathons</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs" data-title="Biomedical Lab" data-desc="Advanced biomedical research facilities for life-sciences and healthcare innovation.">
+        <img src="biomedical lab.jpg" alt="Biomedical Lab" loading="lazy"/>
+        <div class="item-overlay"><h4>Biomedical Lab</h4><p>Life-sciences &amp; healthcare innovation</p></div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-chip"><span class="stat-chip-num">600+</span><span class="stat-chip-lbl">Acre Campus</span></div>
+      <div class="stat-chip"><span class="stat-chip-num">52K+</span><span class="stat-chip-lbl">Students</span></div>
+      <div class="stat-chip"><span class="stat-chip-num">200+</span><span class="stat-chip-lbl">Laboratories</span></div>
+      <div class="stat-chip"><span class="stat-chip-num">25+</span><span class="stat-chip-lbl">Sports Arenas</span></div>
+      <div class="stat-chip"><span class="stat-chip-num">18</span><span class="stat-chip-lbl">Hostel Blocks</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+  <div id="lbBackdrop" style="position:absolute;inset:0;z-index:1;cursor:pointer;"></div>
+
+  <div class="lb-inner" id="lbInner">
+    <div class="lb-frame" id="lbFrame">
+      <button class="lb-close" id="lbClose" aria-label="Close lightbox">✕</button>
+      <button class="lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+      <button class="lb-next" id="lbNext" aria-label="Next image">›</button>
+      <img id="lb-img" src="" alt=""/>
+    </div>
+    <div class="lb-caption" id="lbCaption">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+  </div>
+
+  <div class="lb-hint">
+    <span class="kbd">← →  Navigate</span>
+    <span class="kbd">Esc  Close</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>&copy; 2026 <span>SRMIST</span> Kattankulathur Campus. All Rights Reserved. | Designed with ⚡ for the future.</p>
+</footer>
+
+<script>
+(function spawnParticles(){
+  function mk(){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = Math.random()*4+2;
+    const c = Math.random()>.5 ? '#C9A84C' : '#E8D08A';
+    p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}vw;background:${c};box-shadow:0 0 ${s*3}px ${c};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*5}s;`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 25000);
+  }
+  setInterval(mk, 900);
+})();
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.gallery-item').forEach(el => revealObserver.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').style.boxShadow =
+    window.scrollY > 50 ? '0 4px 30px rgba(201,168,76,0.1)' : 'none';
+});
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.filter;
+    galleryItems.forEach(item => {
+      const match = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = match ? '' : 'none';
+    });
+  });
+});
+
+const lightbox   = document.getElementById('lightbox');
+const lbImg      = document.getElementById('lb-img');
+const lbTitle    = document.getElementById('lbTitle');
+const lbDesc     = document.getElementById('lbDesc');
+const lbCounter  = document.getElementById('lbCounter');
+const lbFrame    = document.getElementById('lbFrame');
+const lbClose    = document.getElementById('lbClose');
+const lbPrev     = document.getElementById('lbPrev');
+const lbNext     = document.getElementById('lbNext');
+const lbBackdrop = document.getElementById('lbBackdrop');
+
+let items    = [];
+let current  = 0;
+
+function getVisibleItems() {
+  return [...document.querySelectorAll('.gallery-item')]
+    .filter(el => el.style.display !== 'none');
+}
+
+function openLightbox(index) {
+  items   = getVisibleItems();
+  current = index;
+  loadImage(current);
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lbClose.focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function loadImage(idx) {
+  const item  = items[idx];
+  const img   = item.querySelector('img');
+  lbFrame.classList.add('loading');
+  lbImg.style.opacity = '0';
+  const newSrc = img.src;
+  lbImg.alt    = img.alt;
+  lbTitle.textContent   = item.dataset.title || '';
+  lbDesc.textContent    = item.dataset.desc  || '';
+  lbCounter.textContent = `${idx + 1} / ${items.length}`;
+  const temp = new Image();
+  temp.onload = () => {
+    lbImg.src = newSrc;
+    lbFrame.classList.remove('loading');
+    lbImg.style.transition = 'opacity .35s';
+    lbImg.style.opacity = '1';
+  };
+  temp.onerror = () => {
+    lbImg.src = newSrc;
+    lbFrame.classList.remove('loading');
+    lbImg.style.opacity = '1';
+  };
+  temp.src = newSrc;
+  lbPrev.style.opacity = idx === 0              ? '0.25' : '1';
+  lbNext.style.opacity = idx === items.length-1 ? '0.25' : '1';
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= items.length) return;
+  current = next;
+  loadImage(current);
+}
+
+document.querySelectorAll('.gallery-item').forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const visible = getVisibleItems();
+    const visIdx  = visible.indexOf(item);
+    openLightbox(visIdx);
+  });
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lbBackdrop.addEventListener('click', closeLightbox);
+lbPrev.addEventListener('click', e => { e.stopPropagation(); navigate(-1); });
+lbNext.addEventListener('click', e => { e.stopPropagation(); navigate( 1); });
+
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape')      closeLightbox();
+  if (e.key === 'ArrowLeft')   navigate(-1);
+  if (e.key === 'ArrowRight')  navigate( 1);
+});
+
+let touchStartX = 0;
+lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+lightbox.addEventListener('touchend',   e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+});
+
+lbFrame.addEventListener('click', e => e.stopPropagation());
+</script>
+
+</body>
+</html>

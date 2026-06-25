@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SRMIST | Main Campus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --gold-dark: #8B6914;
+      --navy: #0B1A2E;
+      --navy-mid: #132340;
+      --navy-light: #1E3A5F;
+      --cream: #F5F0E8;
+      --cream-dark: #EBE4D4;
+      --text-dark: #0D1B2A;
+      --text-muted: #5A6A7A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(11,26,46,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 2rem;
+      animation: slideDown 0.8s ease forwards;
+    }
+    @keyframes slideDown { from{transform:translateY(-100%);opacity:0;} to{transform:translateY(0);opacity:1;} }
+    .nav-container {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600;
+      text-decoration: none; color: #fff;
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { list-style: none; display: flex; gap: 0.2rem; }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,0.75);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500; font-size: 1rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 0.5rem 1rem; border-radius: 4px;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover, .nav-links .active a { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 2rem 60px; overflow: hidden;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background-image: url('SRM-Kattankulathur.jpeg');
+      background-size: cover; background-position: center;
+      animation: slowZoom 18s ease-in-out infinite alternate;
+      filter: brightness(0.22) saturate(1.1);
+    }
+    @keyframes slowZoom { from{transform:scale(1);} to{transform:scale(1.06);} }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,26,46,1) 0%, rgba(11,26,46,0.55) 50%, rgba(11,26,46,0.25) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.5rem 1.5rem; border-radius: 30px; margin-bottom: 2rem;
+      animation: fadeInUp 0.8s 0.2s both;
+    }
+    .badge-dot {
+      display: inline-block; width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 600; line-height: 1.05;
+      animation: fadeInUp 0.8s 0.4s both;
+    }
+    .hero h1 .line1 { color: #fff; display: block; }
+    .hero h1 .line2 {
+      display: block; color: var(--gold-light);
+      font-style: italic;
+      animation: fadeInUp 0.8s 0.4s both;
+    }
+    .hero p {
+      margin-top: 1.5rem; font-size: 1.2rem; font-weight: 300;
+      color: rgba(255,255,255,0.65); max-width: 620px; margin-left: auto; margin-right: auto;
+      line-height: 1.75; animation: fadeInUp 0.8s 0.6s both;
+    }
+    .hero-btns {
+      margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 0.8s 0.8s both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2.5rem;
+      background: var(--gold); color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(201,168,76,0.4); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2.5rem;
+      background: transparent; color: var(--gold-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.4); border-radius: 50px; cursor: pointer;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-secondary:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-3px); }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background: var(--navy); border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat-box {
+      padding: 2rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      text-align: center; position: relative; overflow: hidden; transition: background 0.3s;
+      opacity: 0; transform: translateY(20px);
+    }
+    .stat-box.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s; }
+    .stat-box::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) scaleX(0);
+      width: 80%; height: 2px; background: var(--gold);
+      transition: transform 0.4s;
+    }
+    .stat-box:hover { background: rgba(201,168,76,0.05); }
+    .stat-box:hover::after { transform: translateX(-50%) scaleX(1); }
+    .stat-box:last-child { border-right: none; }
+    .stat-num2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600;
+      color: var(--gold); display: block; line-height: 1;
+    }
+    .stat-label2 { font-size: 0.92rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 0.5rem; display: block; }
+
+    /* ── TICKER ── */
+    .ticker-section {
+      background: var(--navy-mid);
+      padding: 1.5rem 0; overflow: hidden;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .ticker-head {
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem; letter-spacing: 3px; color: var(--gold-light);
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .ticker-outer { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+    .ticker-track { display: flex; animation: tk 28s linear infinite; width: max-content; }
+    @keyframes tk { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 30px; padding: 0 30px;
+      font-family: 'DM Sans', sans-serif; font-size: 1.1rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.5); flex-shrink: 0; white-space: nowrap; text-transform: uppercase;
+    }
+    .tdot { color: var(--gold); font-size: 0.5rem; }
+
+    /* ── SECTION COMMON ── */
+    .section { padding: 100px 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag {
+      font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-dark); font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem;
+    }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3rem);
+      font-weight: 600; line-height: 1.2; color: var(--navy);
+    }
+    .section-header h2 span { color: var(--gold-dark); font-style: italic; }
+    .section-header p { margin-top: 1rem; color: var(--text-muted); font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 1.5rem auto 0; border-radius: 2px;
+    }
+
+    /* ── WHY SRM CARDS ── */
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .why-card {
+      padding: 2.5rem; background: #fff;
+      border: 0.5px solid rgba(13,27,42,0.12); border-radius: 12px;
+      position: relative; overflow: hidden; transition: all 0.4s;
+      opacity: 0; transform: translateY(25px);
+    }
+    .why-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s, border-color 0.4s; }
+    .why-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0); transition: transform 0.5s;
+    }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-card:hover { border-color: rgba(201,168,76,0.4); box-shadow: 0 8px 32px rgba(201,168,76,0.12); }
+    .why-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 600;
+      color: rgba(201,168,76,0.15); line-height: 1; margin-bottom: 1rem;
+    }
+    .why-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.8rem;
+    }
+    .why-card p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; }
+
+    /* ── FEATURES ── */
+    .features-section { background: var(--cream-dark); border-top: 1px solid rgba(13,27,42,0.07); border-bottom: 1px solid rgba(13,27,42,0.07); }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .feature-card {
+      padding: 2.5rem; background: #fff;
+      border: 0.5px solid rgba(13,27,42,0.12); border-radius: 12px;
+      transition: all 0.35s; position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(25px);
+    }
+    .feature-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s, border-color 0.35s; }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0); transition: transform 0.5s;
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card:hover { border-color: rgba(201,168,76,0.4); box-shadow: 0 8px 32px rgba(201,168,76,0.1); }
+    .f-icon-box {
+      width: 48px; height: 48px; background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25); border-radius: 10px;
+      display: grid; place-items: center; margin-bottom: 1.2rem; font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .feature-card:hover .f-icon-box { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+    .f-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.8rem;
+    }
+    .f-desc { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; }
+
+    /* ── PARTNERS ── */
+    .partners-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+    .p-chip {
+      padding: 0.7rem 1.8rem;
+      border: 1px solid rgba(13,27,42,0.15); border-radius: 50px;
+      background: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem; font-weight: 500; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--text-muted);
+      transition: all 0.3s; cursor: default;
+      opacity: 0; transform: translateY(15px);
+    }
+    .p-chip.visible { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease, all 0.3s; }
+    .p-chip:hover { border-color: var(--gold); color: var(--gold-dark); box-shadow: 0 4px 16px rgba(201,168,76,0.15); transform: translateY(-4px); }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      padding: 1.5rem 0; overflow: hidden;
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .marquee-track { display: flex; animation: mq 30s linear infinite; }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+      white-space: nowrap; padding: 0 56px;
+      color: transparent; -webkit-text-stroke: 1px rgba(201,168,76,0.15);
+      flex-shrink: 0; letter-spacing: 0.05em;
+    }
+    @keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      text-align: center; padding: 2rem;
+      color: rgba(255,255,255,0.35); font-size: 1rem; letter-spacing: 1px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600;
+      color: #fff; margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-rule { width: 40px; height: 1px; background: var(--gold); margin: 0.8rem auto; }
+
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .why-grid, .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="home.html" class="logo">SRM<span>IST</span></a>
+    <ul class="nav-links">
+      <li class="active"><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="facilities.html">Facilities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span> Est. 1985 · Kattankulathur, Tamil Nadu</div>
+    <h1>
+      <span class="line1">SRM University</span>
+      <span class="line2">Excellence Redefined</span>
+    </h1>
+    <p>SRM Institute of Science and Technology — shaping 52,000+ minds across six faculties with world-class research, global accreditation, and unmatched placement outcomes.</p>
+    <div class="hero-btns">
+      <a href="about.html" class="btn-primary">🚀 Discover SRMIST</a>
+      <a href="admissions.html" class="btn-secondary">📋 Admissions 2026</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-box"><span class="stat-num2" id="s1">0</span><span class="stat-label2">Active Students</span></div>
+    <div class="stat-box"><span class="stat-num2" id="s2">0</span><span class="stat-label2">Expert Faculty</span></div>
+    <div class="stat-box"><span class="stat-num2" id="s3">#22</span><span class="stat-label2">NIRF Overall 2025</span></div>
+    <div class="stat-box"><span class="stat-num2" id="s4">0</span><span class="stat-label2">Acres Campus</span></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="ticker-head">⚡ Corporate Recruiting Partners</div>
+  <div class="ticker-outer">
+    <div class="ticker-track">
+      <div class="ticker-item">
+        <span>Google Cloud</span><span class="tdot">◆</span>
+        <span>Microsoft</span><span class="tdot">◆</span>
+        <span>Amazon AWS</span><span class="tdot">◆</span>
+        <span>Intel Labs</span><span class="tdot">◆</span>
+        <span>Cisco</span><span class="tdot">◆</span>
+        <span>IBM Research</span><span class="tdot">◆</span>
+        <span>Infosys</span><span class="tdot">◆</span>
+        <span>TCS</span><span class="tdot">◆</span>
+        <span>Wipro</span><span class="tdot">◆</span>
+        <span>Deloitte</span><span class="tdot">◆</span>
+      </div>
+      <div class="ticker-item" aria-hidden="true">
+        <span>Google Cloud</span><span class="tdot">◆</span>
+        <span>Microsoft</span><span class="tdot">◆</span>
+        <span>Amazon AWS</span><span class="tdot">◆</span>
+        <span>Intel Labs</span><span class="tdot">◆</span>
+        <span>Cisco</span><span class="tdot">◆</span>
+        <span>IBM Research</span><span class="tdot">◆</span>
+        <span>Infosys</span><span class="tdot">◆</span>
+        <span>TCS</span><span class="tdot">◆</span>
+        <span>Wipro</span><span class="tdot">◆</span>
+        <span>Deloitte</span><span class="tdot">◆</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SRM -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">⭐ Why Choose Us</span>
+      <h2>Built for the <span>Future</span></h2>
+      <p>Three pillars that make SRMIST one of India's most sought-after institutions.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>Research & Innovation</h3>
+        <p>Ranked 5th in India under Nature Index 2020 — 200+ active research labs pushing boundaries across nanotechnology, genetic engineering, and embedded systems.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>Global Accreditation</h3>
+        <p>NAAC A++ for 3 consecutive cycles, ABET USA accredited, Category I University — one of only three institutions in Tamil Nadu with this elite distinction.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>Tier-1 Placements</h3>
+        <p>B.Tech ranked #1 in India by TOI 2025. Amazon, Microsoft, Goldman Sachs, Adobe — 600+ top recruiters hire from SRMIST every year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🏆 Our Strengths</span>
+      <h2>What Sets <span>SRMIST</span> Apart</h2>
+      <p>A complete ecosystem built for academic excellence, research, and global career success.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="f-icon-box">🎓</div>
+        <div class="f-title">6 Faculties</div>
+        <p class="f-desc">Engineering & Technology, Management, Medicine, Science & Humanities, Law, and Agricultural Sciences — all under one roof.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon-box">🌍</div>
+        <div class="f-title">Global Alliances</div>
+        <p class="f-desc">MoUs with 100+ international universities and Fortune 500 companies — ensuring global exposure and career opportunities worldwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon-box">🏥</div>
+        <div class="f-title">On-Campus Hospital</div>
+        <p class="f-desc">1,500+ bed super-speciality hospital on campus — providing medical education, research, and healthcare to students and the community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🤝 Recruiters</span>
+      <h2>Top Companies <span>Hire Here</span></h2>
+      <p>India's leading corporations trust SRMIST graduates every single year.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="partners-grid">
+      <div class="p-chip">Google</div>
+      <div class="p-chip">Microsoft</div>
+      <div class="p-chip">Amazon</div>
+      <div class="p-chip">Deloitte</div>
+      <div class="p-chip">Accenture</div>
+      <div class="p-chip">Goldman Sachs</div>
+      <div class="p-chip">Samsung</div>
+      <div class="p-chip">Adobe</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">SRMIST · INNOVATION · RESEARCH · EXCELLENCE · KATTANKULATHUR ·&nbsp;</div>
+    <div class="marquee-item" aria-hidden="true">SRMIST · INNOVATION · RESEARCH · EXCELLENCE · KATTANKULATHUR ·&nbsp;</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">SRM<span>IST</span></div>
+  <div class="footer-rule"></div>
+  <p>&copy; 2026 SRM Institute of Science and Technology, Kattankulathur. All Rights Reserved. | Designed with ⚡ for the future.</p>
+</footer>
+
+<script>
+  let statsDone = false;
+  function runCountUp() {
+    if (statsDone) return; statsDone = true;
+    const el1=document.getElementById('s1'), el2=document.getElementById('s2'), el4=document.getElementById('s4');
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts-start)/1800, 1);
+      const ease = 1 - Math.pow(1-p, 3);
+      el1.textContent = Math.round(ease*52)+'k+';
+      el2.textContent = (Math.round(ease*32)/10).toFixed(1)+'k+';
+      el4.textContent = Math.round(ease*250)+'+';
+      if (p < 1) requestAnimationFrame(step);
+      else { el1.textContent='52k+'; el2.textContent='3.2k+'; el4.textContent='250+'; }
+    };
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        if (entry.target.closest('.stats-bar')) runCountUp();
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat-box, .why-card, .feature-card, .p-chip').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').style.boxShadow =
+      window.scrollY > 50 ? '0 4px 20px rgba(11,26,46,0.3)' : 'none';
+  });
+</script>
+</body>
+</html>
